@@ -145,6 +145,7 @@ pub const WINDOWS_SETTINGS: &[WindowsSetting] = &[
     like_windows!("markPreviousVersions", mark_previous_versions, false, "Mark tabs that show a previous version"),
     like_windows!("showSettingsButton", show_settings_button, false, "Show the Settings button in the command bar"),
     like_windows!("statusBarNotes", status_bar_notes, false, "Show more in the status bar"),
+    like_windows!("tabTerminalButton", tab_terminal_button, false, "Show a Terminal button on the current tab"),
     like_windows!("folderTreeAndTerminalInViewMenu", folder_tree_and_terminal_in_view_menu, false, "Show Folder tree and Terminal in the View menu"),
     like_windows!("moreSortAndColumnItems", more_sort_and_column_items, false, "Show more items in the Sort and column menus"),
     like_windows!("addressHistoryButton", address_history_button, false, "Show the address bar's history button"),

@@ -458,6 +458,7 @@ mod tests {
             "detailsPaneOptionsMenu": false, "searchOptionsInBox": true, "openWithSearchField": false,
             "middleClickDuplicatesTab": true, "doubleClickDuplicatesTab": false, "namedTabSessions": false, "markPreviousVersions": false,
             "showPlacesButton": false, "showSettingsButton": false, "statusBarNotes": false,
+            "tabTerminalButton": false,
             "lockEmblems": false, "sortFolderShortcutsWithFolders": true, "emptySpaceDoubleClick": "go-up",
             "showGitStatus": false,
             "lockEmblems": false, "colourTags": true,

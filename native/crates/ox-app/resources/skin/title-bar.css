@@ -74,7 +74,8 @@ window.ox:backdrop .ox-titlebar { background-color: @ox_title_backdrop; }
    Chromium draws it from the next pixel down (or right), while GTK rounds
    down. A one-pixel margin on the far side puts these on the same pixels
    as the current app: the tab's close button and the open-windows glyph. */
-.tab button.tab-close { min-width: 22px; min-height: 22px; margin-top: 1px; }
+.tab button.tab-close,
+.tab button.tab-terminal { min-width: 22px; min-height: 22px; margin-top: 1px; }
 /* On an inactive tab the close button sits on the strip's colour, where
    @ox_hover would barely show (§4.1). */
 .tab:not(.active) button.tab-close:hover { background-color: @ox_title_hover; }

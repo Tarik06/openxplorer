@@ -49,7 +49,17 @@ pub(super) fn carried_tab(
     if let Some(snapshot) = &view.previous_version {
         mark_previous_version(&tab, &view.title, snapshot);
     }
-    // The close button's look; nothing in a drag takes clicks.
+    // The buttons' look; nothing in a drag takes clicks.
+    if view.terminal_button {
+        let terminal = gtk::Button::builder()
+            .child(&icons::image(Icon::WindowConsole, super::TERMINAL_GLYPH))
+            .focusable(false)
+            .can_target(false)
+            .valign(gtk::Align::Center)
+            .css_classes([super::TERMINAL_CLASS])
+            .build();
+        tab.append(&terminal);
+    }
     let close = gtk::Button::builder()
         .child(&icons::image(Icon::Dismiss16, CLOSE_GLYPH))
         .focusable(false)

@@ -567,6 +567,7 @@ fn escape_leaves_the_search_and_shows_every_row_again() {
             "Show the Settings button in the command bar",
             "Show more in the status bar",
             "Mark tabs that show a previous version",
+            "Show a Terminal button on the current tab",
             "Confirm finished actions with a short message",
             "Sidebar and column widths",
             "Hide expand arrows in the sidebar",

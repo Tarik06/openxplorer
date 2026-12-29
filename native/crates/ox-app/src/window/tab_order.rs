@@ -127,7 +127,7 @@ fn stops_after(current: Option<usize>, count: usize, backward: bool) -> Vec<usiz
 }
 
 impl BrowserWindow {
-    /// The tab in front and its Close button, the tab strip's controls in
+    /// The tab in front and its buttons, the tab strip's controls in
     /// Tab's order: the tabs behind it are no stops (ACC-008).
     fn front_tab_controls(&self) -> Vec<gtk::Widget> {
         let front = descendants::<gtk::Widget>(self.tab_strip())
@@ -136,11 +136,13 @@ impl BrowserWindow {
         let Some(front) = front else {
             return Vec::new();
         };
-        let close = descendants::<gtk::Button>(&front)
+        let buttons = descendants::<gtk::Button>(&front)
             .into_iter()
-            .find(|button| button.has_css_class("tab-close") && button.is_mapped())
+            .filter(|button| {
+                (button.has_css_class("tab-terminal") || button.has_css_class("tab-close")) && button.is_mapped()
+            })
             .map(Cast::upcast);
-        std::iter::once(front).chain(close).collect()
+        std::iter::once(front).chain(buttons).collect()
     }
 
     /// Makes Tab and Shift+Tab follow [`Stop::ALL`] once the focused

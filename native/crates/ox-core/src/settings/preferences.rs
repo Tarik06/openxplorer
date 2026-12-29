@@ -689,6 +689,9 @@ pub struct Preferences {
     /// stored only when off, which leaves Windows 11's status bar.
     #[serde(skip_serializing_if = "is_true")]
     pub status_bar_notes: bool,
+    /// The tab in front carries an Open in Terminal button. On by default; stored only when off.
+    #[serde(skip_serializing_if = "is_true")]
+    pub tab_terminal_button: bool,
     /// Items the user cannot change carry a lock (LOOK-017). On by
     /// default; stored only when off, which leaves them unmarked, as in
     /// Windows 11.
@@ -1235,6 +1238,7 @@ impl Default for Preferences {
             show_places_button: true,
             show_settings_button: true,
             status_bar_notes: true,
+            tab_terminal_button: true,
             lock_emblems: true,
             sort_folder_shortcuts_with_folders: false,
             empty_space_double_click: EmptySpaceDoubleClick::Nothing,
@@ -1747,6 +1751,7 @@ impl Preferences {
         replace_if_some(&mut self.show_places_button, update.show_places_button);
         replace_if_some(&mut self.show_settings_button, update.show_settings_button);
         replace_if_some(&mut self.status_bar_notes, update.status_bar_notes);
+        replace_if_some(&mut self.tab_terminal_button, update.tab_terminal_button);
         replace_if_some(&mut self.lock_emblems, update.lock_emblems);
         replace_if_some(
             &mut self.sort_folder_shortcuts_with_folders,
@@ -2073,6 +2078,8 @@ pub struct PreferencesUpdate {
     pub show_settings_button: Option<bool>,
     /// Show typed text and "Not updated live" in the status bar, or not.
     pub status_bar_notes: Option<bool>,
+    /// Show or hide the tab's Open in Terminal button.
+    pub tab_terminal_button: Option<bool>,
     /// Mark items the user cannot change with a lock, or not.
     pub lock_emblems: Option<bool>,
     /// See [`Preferences::sort_folder_shortcuts_with_folders`].
@@ -2375,6 +2382,7 @@ impl PreferencesUpdate {
             show_places_button: flag("showPlacesButton"),
             show_settings_button: flag("showSettingsButton"),
             status_bar_notes: flag("statusBarNotes"),
+            tab_terminal_button: flag("tabTerminalButton"),
             lock_emblems: flag("lockEmblems"),
             sort_folder_shortcuts_with_folders: flag("sortFolderShortcutsWithFolders"),
             empty_space_double_click: text("emptySpaceDoubleClick").and_then(EmptySpaceDoubleClick::from_key),

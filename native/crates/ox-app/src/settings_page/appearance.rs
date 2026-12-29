@@ -140,6 +140,13 @@ const STATUS_BAR_NOTES: RowText = RowText {
                windows",
 };
 
+const TAB_TERMINAL_BUTTON: RowText = RowText {
+    title: "Show a Terminal button on the current tab",
+    description: "The tab in front carries a button that opens the terminal in its folder. Off, the \
+                  tab looks like Windows 11's.",
+    keywords: "terminal button icon tab open folder shell console terminator windows",
+};
+
 const RECENT_FILES_IN_NAVIGATION_PANE: RowText = RowText {
     title: "Show Recent files in the navigation pane",
     description: "Lists Recent files in the navigation pane while it shows more items. Off, recent \
@@ -1076,6 +1083,16 @@ fn add_window_extras_rows(page: &SettingsPage, group: &SettingsGroup) {
                 read: |preferences| preferences.mark_previous_versions,
                 write: |on| PreferencesUpdate {
                     mark_previous_versions: Some(on),
+                    ..PreferencesUpdate::default()
+                },
+            },
+        ),
+        (
+            TAB_TERMINAL_BUTTON,
+            PreferenceBinding {
+                read: |preferences| preferences.tab_terminal_button,
+                write: |on| PreferencesUpdate {
+                    tab_terminal_button: Some(on),
                     ..PreferencesUpdate::default()
                 },
             },

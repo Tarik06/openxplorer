@@ -79,6 +79,12 @@ const SCROLL_GLYPH: i32 = 12;
 /// The clock in a snapshot tab's badge (`icon('clock', 12)`).
 const SNAPSHOT_BADGE_GLYPH: i32 = 12;
 
+/// The glyph of a tab's Terminal button.
+const TERMINAL_GLYPH: i32 = 16;
+
+/// The CSS class of a tab's Terminal button.
+const TERMINAL_CLASS: &str = "tab-terminal";
+
 /// The CSS class of a tab's icon.
 const TAB_ICON_CLASS: &str = "tab-icon";
 
@@ -101,6 +107,8 @@ pub(super) struct TabView {
     /// The name of the snapshot the tab shows a previous version from,
     /// which marks the tab (PROP-022).
     pub previous_version: Option<String>,
+    /// The tab offers Open in Terminal while it is in front.
+    pub terminal_button: bool,
     /// The tab is listing its folder or its search's results are still
     /// coming in: a progress ring stands in for its icon (SRCH-048).
     pub busy: bool,
@@ -673,6 +681,10 @@ fn show_in_front(widget: &gtk::Box, active: bool) {
 /// Elsewhere it takes no room, so the title reaches the tab's end and is
 /// cut only where it runs out of room there.
 pub(super) fn show_close_button_when_wanted(tab: &gtk::Box) {
+    let terminal = super::widget_tree::children(tab).find(|child| child.has_css_class(TERMINAL_CLASS));
+    if let Some(terminal) = terminal {
+        terminal.set_visible(tab.has_css_class("active"));
+    }
     let Some(close) = tab.last_child().filter(|child| child.has_css_class("tab-close")) else {
         return;
     };
@@ -727,6 +739,9 @@ fn tab_widget(tab: &TabView) -> gtk::Box {
     widget.append(&clipped(&title(&tab.title)));
     if let Some(snapshot) = &tab.previous_version {
         mark_previous_version(&widget, &tab.title, snapshot);
+    }
+    if tab.terminal_button {
+        widget.append(&terminal_button(tab));
     }
     widget.append(&close_button(tab));
     show_close_button_when_wanted(&widget);
@@ -1081,6 +1096,22 @@ pub(super) fn title(text: &str) -> gtk::Label {
         .build()
 }
 
+/// The button that opens the terminal in the tab's folder.
+fn terminal_button(tab: &TabView) -> gtk::Button {
+    let label = ox_core::i18n::gettext("Open in Terminal");
+    let button = gtk::Button::builder()
+        .child(&icons::image(Icon::WindowConsole, TERMINAL_GLYPH))
+        .tooltip_text(&label)
+        .action_name(WindowAction::OpenInTerminalOf.detailed_name())
+        .action_target(&tab.uri.to_variant())
+        .focus_on_click(false)
+        .valign(gtk::Align::Center)
+        .css_classes([TERMINAL_CLASS])
+        .build();
+    button.update_property(&[gtk::accessible::Property::Label(&label)]);
+    button
+}
+
 /// The tab's close button, named `Close <title>` for screen readers.
 fn close_button(tab: &TabView) -> gtk::Button {
     let close = gtk::Button::builder()
@@ -1114,6 +1145,7 @@ mod tests {
             busy: false,
             active: true,
             previous_version: previous_version.map(str::to_owned),
+            terminal_button: false,
         }
     }
 
