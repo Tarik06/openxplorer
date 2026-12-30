@@ -14,6 +14,7 @@ use vte4::prelude::*;
 use crate::integration;
 use crate::locations::Page;
 
+use super::terminator_profile::TerminatorProfile;
 use super::BrowserWindow;
 
 const HEIGHT: i32 = 240;
@@ -43,6 +44,10 @@ impl BrowserWindow {
                 let shows = !pane.is_visible();
                 pane.set_visible(shows);
                 if shows {
+                    // Read again, so changes made in Terminator show up.
+                    if let Some(profile) = TerminatorProfile::load() {
+                        profile.apply(&terminal);
+                    }
                     terminal.grab_focus();
                 }
                 self.follow_terminal_pane();
@@ -145,6 +150,16 @@ impl BrowserWindow {
         };
         let terminal = vte4::Terminal::new();
         terminal.set_scrollback_lines(10_000);
+        if let Some(profile) = TerminatorProfile::load() {
+            profile.apply(&terminal);
+            if profile.copies_on_selection() {
+                terminal.connect_selection_changed(|terminal| {
+                    if terminal.has_selection() {
+                        terminal.copy_clipboard_format(vte4::Format::Text);
+                    }
+                });
+            }
+        }
         let label = ox_core::i18n::gettext("Terminal");
         terminal.update_property(&[gtk::accessible::Property::Label(&label)]);
         let pane = gtk::ScrolledWindow::builder()

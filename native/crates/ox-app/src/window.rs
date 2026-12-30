@@ -203,6 +203,7 @@ mod tab_order;
 mod tab_sessions;
 mod tab_strip;
 mod terminal_pane;
+mod terminator_profile;
 mod title_bar;
 mod title_bar_menu;
 mod toast;
