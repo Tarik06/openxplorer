@@ -12,8 +12,8 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use super::choices::{
-    ColumnHeaderStyle, CodeEditor, ContextMenu, EmptySpaceDoubleClick, IconSpacing, StripPosition, Theme, View,
-    ZipOpening,
+    CodeEditor, ColumnHeaderStyle, ContextMenu, EmptySpaceDoubleClick, IconSpacing, StripPosition, Theme,
+    View, ZipOpening,
 };
 use super::file_icons::{canonical_file_icons, read_file_icons, FileIcons};
 use super::pane_options::DetailsPaneOptions;
