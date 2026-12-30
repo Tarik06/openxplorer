@@ -35,10 +35,9 @@ impl TabStrip {
     /// its close button.
     pub(in crate::window) fn draggable_tab_at(&self, x: f64, y: f64) -> Option<TabId> {
         let picked = self.pick(x, y, gtk::PickFlags::DEFAULT)?;
-        let on_close_button = std::iter::successors(Some(picked.clone()), WidgetExt::parent)
-            .any(|widget| {
-                widget.has_css_class(CLOSE_BUTTON_CLASS) || widget.has_css_class(TERMINAL_BUTTON_CLASS)
-            });
+        let on_close_button = std::iter::successors(Some(picked.clone()), WidgetExt::parent).any(|widget| {
+            widget.has_css_class(CLOSE_BUTTON_CLASS) || widget.has_css_class(TERMINAL_BUTTON_CLASS)
+        });
         if on_close_button {
             return None;
         }

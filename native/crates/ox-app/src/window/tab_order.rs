@@ -139,7 +139,8 @@ impl BrowserWindow {
         let buttons = descendants::<gtk::Button>(&front)
             .into_iter()
             .filter(|button| {
-                (button.has_css_class("tab-terminal") || button.has_css_class("tab-close")) && button.is_mapped()
+                (button.has_css_class("tab-terminal") || button.has_css_class("tab-close"))
+                    && button.is_mapped()
             })
             .map(Cast::upcast);
         std::iter::once(front).chain(buttons).collect()
