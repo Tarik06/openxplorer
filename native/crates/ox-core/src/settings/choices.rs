@@ -354,12 +354,21 @@ impl CodeEditor {
         }
     }
 
-    /// The desktop IDs of the editor's distribution and Flatpak packages.
+    /// The desktop IDs of the editor's distribution, Flatpak and snap packages.
     pub const fn desktop_ids(self) -> &'static [&'static str] {
         match self {
-            CodeEditor::Code => &["code.desktop", "com.visualstudio.code.desktop"],
-            CodeEditor::CodeInsiders => &["code-insiders.desktop"],
-            CodeEditor::Codium => &["codium.desktop", "com.vscodium.codium.desktop"],
+            CodeEditor::Code => &[
+                "code.desktop",
+                "com.visualstudio.code.desktop",
+                "code_code.desktop",
+                "com.microsoft.VSCode.desktop",
+            ],
+            CodeEditor::CodeInsiders => &["code-insiders.desktop", "code-insiders_code-insiders.desktop"],
+            CodeEditor::Codium => &[
+                "codium.desktop",
+                "com.vscodium.codium.desktop",
+                "codium_codium.desktop",
+            ],
         }
     }
 
@@ -371,6 +380,21 @@ impl CodeEditor {
     pub(super) fn is_code(&self) -> bool {
         *self == CodeEditor::Code
     }
+}
+
+/// The desktop ID `typed` names for a custom editor launcher: empty for none, `None` for a path or
+/// an overlong name.
+#[must_use]
+pub fn editor_launcher_id(typed: &str) -> Option<String> {
+    let name = typed.trim();
+    if name.is_empty() {
+        return Some(String::new());
+    }
+    if name.contains('/') || name.len() > 200 {
+        return None;
+    }
+    let stem = name.strip_suffix(".desktop").unwrap_or(name);
+    Some(format!("{stem}.desktop"))
 }
 
 /// What a double-click on the empty space of the file view does

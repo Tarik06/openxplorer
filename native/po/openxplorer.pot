@@ -3527,6 +3527,10 @@ msgstr ""
 msgid "Ctrl+plus and Ctrl+minus on the main keyboard make text larger and smaller. Off: they do nothing, as in Windows; Ctrl+plus on the number pad still sizes the Details columns to fit, and Text size still changes it."
 msgstr ""
 
+#: crates/ox-app/src/settings_page/appearance.rs
+msgid "Custom editor launcher"
+msgstr ""
+
 #: crates/ox-app/src/settings_page/appearance.rs crates/ox-app/src/theme/appearance_button.rs
 msgid "Dark"
 msgstr ""
@@ -3538,6 +3542,10 @@ msgstr ""
 #. Keep each {name} as it is: the app puts a value there.
 #: crates/ox-app/src/settings_page/appearance.rs
 msgid "English: no translation for {language} is installed"
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
+msgid "Enter a launcher name such as code_code.desktop, without a folder"
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
@@ -3774,6 +3782,10 @@ msgid "The gear at the right of the command bar opens Settings. Off, the command
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
+msgid "The name of another application's .desktop file, for the Open button to start instead. Press Enter to save; leave empty to use Code editor."
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
 msgid "The status bar shows the letters you type to pick an item, and says Not updated live in a folder that doesn't show changes as they happen, such as some network shares. Off, it shows only what Windows 11's does."
 msgstr ""
 
@@ -3856,6 +3868,10 @@ msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
 msgid "ctrl plus minus equal keyboard shortcut keys text size larger smaller number pad numpad keypad columns fit windows"
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
+msgid "custom code editor launcher desktop file id open button status bar snap"
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs

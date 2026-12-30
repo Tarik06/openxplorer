@@ -570,6 +570,7 @@ fn escape_leaves_the_search_and_shows_every_row_again() {
             "Show a Terminal button on the current tab",
             "Show an Open button in the status bar",
             "Code editor",
+            "Custom editor launcher",
             "Confirm finished actions with a short message",
             "Sidebar and column widths",
             "Hide expand arrows in the sidebar",

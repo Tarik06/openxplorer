@@ -12,8 +12,8 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use super::choices::{
-    CodeEditor, ColumnHeaderStyle, ContextMenu, EmptySpaceDoubleClick, IconSpacing, StripPosition, Theme,
-    View, ZipOpening,
+    editor_launcher_id, CodeEditor, ColumnHeaderStyle, ContextMenu, EmptySpaceDoubleClick, IconSpacing,
+    StripPosition, Theme, View, ZipOpening,
 };
 use super::file_icons::{canonical_file_icons, read_file_icons, FileIcons};
 use super::pane_options::DetailsPaneOptions;
@@ -698,6 +698,9 @@ pub struct Preferences {
     /// The editor that button starts, stored only when not VS Code.
     #[serde(skip_serializing_if = "CodeEditor::is_code")]
     pub code_editor: CodeEditor,
+    /// A desktop ID that button starts instead of `code_editor`; empty for none.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub code_editor_launcher: String,
     /// Items the user cannot change carry a lock (LOOK-017). On by
     /// default; stored only when off, which leaves them unmarked, as in
     /// Windows 11.
@@ -1247,6 +1250,7 @@ impl Default for Preferences {
             tab_terminal_button: true,
             status_bar_editor_button: true,
             code_editor: CodeEditor::Code,
+            code_editor_launcher: String::new(),
             lock_emblems: true,
             sort_folder_shortcuts_with_folders: false,
             empty_space_double_click: EmptySpaceDoubleClick::Nothing,
@@ -1765,6 +1769,10 @@ impl Preferences {
             update.status_bar_editor_button,
         );
         replace_if_some(&mut self.code_editor, update.code_editor);
+        replace_if_some(
+            &mut self.code_editor_launcher,
+            update.code_editor_launcher.clone(),
+        );
         replace_if_some(&mut self.lock_emblems, update.lock_emblems);
         replace_if_some(
             &mut self.sort_folder_shortcuts_with_folders,
@@ -2097,6 +2105,8 @@ pub struct PreferencesUpdate {
     pub status_bar_editor_button: Option<bool>,
     /// Choose that button's editor.
     pub code_editor: Option<CodeEditor>,
+    /// Set or clear that button's custom launcher.
+    pub code_editor_launcher: Option<String>,
     /// Mark items the user cannot change with a lock, or not.
     pub lock_emblems: Option<bool>,
     /// See [`Preferences::sort_folder_shortcuts_with_folders`].
@@ -2402,6 +2412,7 @@ impl PreferencesUpdate {
             tab_terminal_button: flag("tabTerminalButton"),
             status_bar_editor_button: flag("statusBarEditorButton"),
             code_editor: text("codeEditor").and_then(CodeEditor::from_key),
+            code_editor_launcher: text("codeEditorLauncher").and_then(editor_launcher_id),
             lock_emblems: flag("lockEmblems"),
             sort_folder_shortcuts_with_folders: flag("sortFolderShortcutsWithFolders"),
             empty_space_double_click: text("emptySpaceDoubleClick").and_then(EmptySpaceDoubleClick::from_key),

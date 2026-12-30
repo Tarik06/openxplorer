@@ -469,27 +469,34 @@ impl BrowserWindow {
         let Some(uri) = self.current_uri() else {
             return;
         };
-        let chosen = self.context().settings_data().preferences.code_editor;
+        let preferences = self.context().settings_data().preferences;
+        let chosen = preferences.code_editor;
+        let custom = preferences.code_editor_launcher;
         let launcher = self.application_launcher();
         let integration = self.context().desktop_integration().clone();
         glib::spawn_future_local(glib::clone!(
             #[weak(rename_to = window)]
             self,
             async move {
-                let editors = integration.editor_shortcuts().await;
-                let installed = editors
-                    .into_iter()
-                    .find(|editor| chosen.desktop_ids().contains(&editor.id.as_str()));
-                let Some(editor) = installed else {
-                    window.show_message(&ox_core::i18n::format_message(
-                        "{name} is not installed",
-                        &[("name", chosen.name())],
-                    ));
-                    return;
+                let editor_id = if custom.is_empty() {
+                    let editors = integration.editor_shortcuts().await;
+                    let installed = editors
+                        .into_iter()
+                        .find(|editor| chosen.desktop_ids().contains(&editor.id.as_str()));
+                    let Some(editor) = installed else {
+                        window.show_message(&ox_core::i18n::format_message(
+                            "{name} is not installed",
+                            &[("name", chosen.name())],
+                        ));
+                        return;
+                    };
+                    editor.id
+                } else {
+                    custom
                 };
-                let prepared = integration::prepare_launch(uri, editor.id.clone()).await;
+                let prepared = integration::prepare_launch(uri, editor_id.clone()).await;
                 let launched = prepared
-                    .and_then(|prepared| launcher(&editor.id, &prepared, integration::DefaultChoice::Keep));
+                    .and_then(|prepared| launcher(&editor_id, &prepared, integration::DefaultChoice::Keep));
                 if let Err(error) = launched {
                     window.show_message(&error.to_string());
                 }
@@ -504,8 +511,13 @@ impl BrowserWindow {
             .current_uri()
             .is_some_and(|uri| Page::from_uri(&uri).is_none() && !is_archive_location(&uri));
         let shown = preferences.status_bar_editor_button && is_folder;
-        self.status_bar()
-            .show_open_editor(shown.then(|| preferences.code_editor.name()));
+        let custom = preferences.code_editor_launcher.trim_end_matches(".desktop");
+        let name = if custom.is_empty() {
+            preferences.code_editor.name()
+        } else {
+            custom
+        };
+        self.status_bar().show_open_editor(shown.then_some(name));
     }
 
     /// Open with <app>: the item in the application whose desktop ID is

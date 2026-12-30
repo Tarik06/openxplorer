@@ -460,6 +460,7 @@ mod tests {
             "showPlacesButton": false, "showSettingsButton": false, "statusBarNotes": false,
             "tabTerminalButton": false,
             "statusBarEditorButton": false, "codeEditor": "codium",
+            "codeEditorLauncher": "code_code.desktop",
             "lockEmblems": false, "sortFolderShortcutsWithFolders": true, "emptySpaceDoubleClick": "go-up",
             "showGitStatus": false,
             "lockEmblems": false, "colourTags": true,

@@ -12,13 +12,17 @@ use super::default_apps::APP_ID;
 
 /// The desktop IDs of the code editors that get an "Open in <name>"
 /// shortcut: Visual Studio Code, Code Insiders and `VSCodium`, as
-/// distribution packages and as Flatpaks.
-const EDITOR_DESKTOP_IDS: [&str; 5] = [
+/// distribution packages, Flatpaks and snaps.
+const EDITOR_DESKTOP_IDS: [&str; 9] = [
     "code.desktop",
     "com.visualstudio.code.desktop",
+    "code_code.desktop",
+    "com.microsoft.VSCode.desktop",
     "codium.desktop",
     "com.vscodium.codium.desktop",
+    "codium_codium.desktop",
     "code-insiders.desktop",
+    "code-insiders_code-insiders.desktop",
 ];
 
 /// The editors' primary launchers, preferred over their Flatpak twins.

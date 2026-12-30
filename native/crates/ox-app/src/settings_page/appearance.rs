@@ -17,7 +17,9 @@
 
 use gtk::prelude::*;
 use gtk::{gio, glib};
-use ox_core::settings::{CodeEditor, ColumnHeaderStyle, IconSpacing, PreferencesUpdate, Theme};
+use ox_core::settings::{
+    editor_launcher_id, CodeEditor, ColumnHeaderStyle, IconSpacing, PreferencesUpdate, Theme,
+};
 
 use super::bindings::{position_u32, Choice, PreferenceBinding};
 use super::choice_list::ChoiceButton;
@@ -158,6 +160,13 @@ const CODE_EDITOR: RowText = RowText {
     title: "Code editor",
     description: "The editor the status bar's Open button starts.",
     keywords: "code editor vs code vscode insiders vscodium open button status bar",
+};
+
+const EDITOR_LAUNCHER: RowText = RowText {
+    title: "Custom editor launcher",
+    description: "The name of another application's .desktop file, for the Open button to start instead. \
+                  Press Enter to save; leave empty to use Code editor.",
+    keywords: "custom code editor launcher desktop file id open button status bar snap",
 };
 
 /// The editors of the Open button, the default first.
@@ -1143,6 +1152,39 @@ fn add_window_extras_rows(page: &SettingsPage, group: &SettingsGroup) {
         group.add_row(&row);
     }
     group.add_row(&code_editor_row(page));
+    group.add_row(&editor_launcher_row(page));
+}
+
+/// "Custom editor launcher": saved on Enter.
+fn editor_launcher_row(page: &SettingsPage) -> SettingRow {
+    let row = SettingRow::new(EDITOR_LAUNCHER);
+    let field = gtk::Entry::builder()
+        .placeholder_text("code_code.desktop")
+        .hexpand(true)
+        .width_chars(12)
+        .max_width_chars(36)
+        .build();
+    field.update_property(&[gtk::accessible::Property::Label(EDITOR_LAUNCHER.title)]);
+    page.follow_preferences(glib::clone!(
+        #[weak]
+        field,
+        move |preferences| field.set_text(&preferences.code_editor_launcher)
+    ));
+    field.connect_activate(glib::clone!(
+        #[weak]
+        page,
+        move |field| match editor_launcher_id(&field.text()) {
+            Some(launcher) => page.save_preferences(PreferencesUpdate {
+                code_editor_launcher: Some(launcher),
+                ..PreferencesUpdate::default()
+            }),
+            None => page.report(&ox_core::i18n::gettext(
+                "Enter a launcher name such as code_code.desktop, without a folder",
+            )),
+        }
+    ));
+    row.add_control(&field, ControlName::RowTitle);
+    row
 }
 
 /// "Code editor": the editor of the status bar's Open button.
