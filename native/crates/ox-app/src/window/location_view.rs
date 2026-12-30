@@ -666,7 +666,9 @@ impl BrowserWindow {
         };
         self.mark_snapshot_tabs(&mut views);
         if !self.context().settings_data().preferences.tab_terminal_button {
-            views.iter_mut().for_each(|view| view.terminal_button = false);
+            for view in &mut views {
+                view.terminal_button = false;
+            }
         }
         self.tab_strip().set_tabs(&views);
     }
