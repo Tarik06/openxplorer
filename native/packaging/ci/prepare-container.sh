@@ -25,7 +25,7 @@ family=${1:?usage: prepare-container.sh fedora|opensuse|arch|debian}
 install_packages() {
     case "$family" in
         fedora)
-            dnf -y install gcc pkgconf-pkg-config 'pkgconfig(gtk4)' 'pkgconfig(sqlite3)' \
+            dnf -y install gcc pkgconf-pkg-config 'pkgconfig(gtk4)' 'pkgconfig(vte-2.91-gtk4)' 'pkgconfig(sqlite3)' \
                 'pkgconfig(libsoup-3.0)' 'pkgconfig(gstreamer-pbutils-1.0)' gstreamer1-plugins-base \
                 /usr/bin/glib-compile-resources python3 git-core \
                 /usr/bin/xvfb-run /usr/bin/Xvfb /usr/bin/xauth /usr/bin/dbus-run-session \
@@ -38,7 +38,7 @@ install_packages() {
             # that desktop-file-utils and rpm-build need; --force-resolution lets
             # zypper replace it instead of stopping to ask.
             zypper --non-interactive install --force-resolution \
-                gcc pkgconf-pkg-config 'pkgconfig(gtk4)' \
+                gcc pkgconf-pkg-config 'pkgconfig(gtk4)' 'pkgconfig(vte-2.91-gtk4)' \
                 'pkgconfig(sqlite3)' 'pkgconfig(libsoup-3.0)' 'pkgconfig(gstreamer-pbutils-1.0)' \
                 gstreamer-plugins-base glib2-tools python3 git-core curl \
                 xvfb-run xorg-x11-server-Xvfb xauth dbus-1 gvfs gvfs-backends gvfs-backend-samba \
@@ -47,7 +47,7 @@ install_packages() {
             ;;
         arch)
             # rustup provides cargo for makepkg and the pinned compiler for check.py.
-            pacman -Syu --noconfirm --needed base-devel git rustup gtk4 sqlite libsoup3 glib2 \
+            pacman -Syu --noconfirm --needed base-devel git rustup gtk4 vte4 sqlite libsoup3 glib2 \
                 gstreamer gst-plugins-base \
                 python xorg-server-xvfb xorg-xauth dbus gvfs gvfs-smb python-gobject \
                 gnome-keyring libsecret ttf-dejavu adwaita-icon-theme nodejs desktop-file-utils \
@@ -58,7 +58,7 @@ install_packages() {
             # Debian package tools.
             apt-get update
             DEBIAN_FRONTEND=noninteractive apt-get install -y build-essential pkg-config curl \
-                ca-certificates git python3 libgtk-4-dev libsqlite3-dev libsoup-3.0-dev \
+                ca-certificates git python3 libgtk-4-dev libvte-2.91-gtk4-dev libsqlite3-dev libsoup-3.0-dev \
                 libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base xvfb \
                 xauth dbus-x11 gvfs gvfs-backends python3-gi gir1.2-glib-2.0 gnome-keyring \
                 gir1.2-secret-1 fonts-dejavu-core adwaita-icon-theme nodejs desktop-file-utils \

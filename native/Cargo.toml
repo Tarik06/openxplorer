@@ -22,6 +22,8 @@ gtk = { package = "gtk4", version = "0.11", features = ["v4_14"] }
 # application that opened it (xdg-foreign); its version follows gtk.
 gdk-wayland = { package = "gdk4-wayland", version = "0.11" }
 gio = { version = "0.22", features = ["v2_74"] }
+# The terminal pane (libvte-2.91-gtk4).
+vte4 = "0.10"
 # GTK 4.14 needs GLib 2.76, so its APIs (GBookmarkFile among them) are safe.
 glib = { version = "0.22", features = ["v2_76"] }
 # Compiles the GResource bundles in build scripts; its version follows glib.

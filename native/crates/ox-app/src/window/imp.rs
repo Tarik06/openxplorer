@@ -247,6 +247,8 @@ pub(crate) struct BrowserWindow {
     /// Counts, the type-to-select hint and the view buttons.
     #[template_child]
     pub(super) status_bar: TemplateChild<StatusBar>,
+    /// The terminal above the status bar, once opened.
+    pub(super) terminal_pane: std::cell::RefCell<super::terminal_pane::TerminalPaneState>,
     /// The file name, type list and buttons of a window that chooses
     /// files for another application; hidden otherwise (INT-032).
     #[template_child]

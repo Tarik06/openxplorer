@@ -48,6 +48,8 @@ window.ox .statusbar button.git-branch { padding: 0 6px; margin: 1px 6px 0 0; co
 window.ox .statusbar button.git-branch image { color: @ox_muted; }
 /* "<> Open", which opens the folder in the code editor. */
 window.ox .statusbar button.open-editor { padding: 0 6px; margin: 1px 6px 0 0; color: @ox_text; }
+/* The terminal pane's button, 6px before "<> Open". */
+window.ox .statusbar button.terminal-toggle { margin: 1px -12px 0 0; }
 /* A newer release, or a restart into an installed one, waits for the user:
    the glyph and "Update available" in the accent colour. */
 window.ox .statusbar button.update-available { color: @ox_accent; padding: 0 6px; }

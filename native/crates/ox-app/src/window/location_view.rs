@@ -444,6 +444,7 @@ impl BrowserWindow {
         search.set_enabled((!on_page || searches_home || on_settings) && !in_zip && !is_device_location(uri));
         self.show_extract_button();
         self.follow_open_editor_button();
+        self.follow_terminal_pane();
         self.update_more_menu();
         let tab = self.imp().session.borrow().active_id();
         self.command_bar().follow_shown_location(tab, uri);

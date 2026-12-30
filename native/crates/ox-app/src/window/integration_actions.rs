@@ -104,6 +104,11 @@ impl BrowserWindow {
             self,
             move || window.open_folder_in_editor()
         ));
+        self.status_bar().connect_terminal_toggle(glib::clone!(
+            #[weak(rename_to = window)]
+            self,
+            move || window.toggle_terminal_pane()
+        ));
         self.follow_updates();
         self.follow_star_prompt();
         self.follow_default_prompt();

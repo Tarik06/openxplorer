@@ -692,6 +692,9 @@ pub struct Preferences {
     /// The tab in front carries an Open in Terminal button. On by default; stored only when off.
     #[serde(skip_serializing_if = "is_true")]
     pub tab_terminal_button: bool,
+    /// The status bar carries the terminal pane's button. On by default; stored only when off.
+    #[serde(skip_serializing_if = "is_true")]
+    pub terminal_pane_button: bool,
     /// The status bar carries a button that opens the folder in a code editor. On by default.
     #[serde(skip_serializing_if = "is_true")]
     pub status_bar_editor_button: bool,
@@ -1248,6 +1251,7 @@ impl Default for Preferences {
             show_settings_button: true,
             status_bar_notes: true,
             tab_terminal_button: true,
+            terminal_pane_button: true,
             status_bar_editor_button: true,
             code_editor: CodeEditor::Code,
             code_editor_launcher: String::new(),
@@ -1764,6 +1768,7 @@ impl Preferences {
         replace_if_some(&mut self.show_settings_button, update.show_settings_button);
         replace_if_some(&mut self.status_bar_notes, update.status_bar_notes);
         replace_if_some(&mut self.tab_terminal_button, update.tab_terminal_button);
+        replace_if_some(&mut self.terminal_pane_button, update.terminal_pane_button);
         replace_if_some(
             &mut self.status_bar_editor_button,
             update.status_bar_editor_button,
@@ -2101,6 +2106,8 @@ pub struct PreferencesUpdate {
     pub status_bar_notes: Option<bool>,
     /// Show or hide the tab's Open in Terminal button.
     pub tab_terminal_button: Option<bool>,
+    /// Show or hide the terminal pane's button.
+    pub terminal_pane_button: Option<bool>,
     /// Show or hide the status bar's editor button.
     pub status_bar_editor_button: Option<bool>,
     /// Choose that button's editor.
@@ -2410,6 +2417,7 @@ impl PreferencesUpdate {
             show_settings_button: flag("showSettingsButton"),
             status_bar_notes: flag("statusBarNotes"),
             tab_terminal_button: flag("tabTerminalButton"),
+            terminal_pane_button: flag("terminalPaneButton"),
             status_bar_editor_button: flag("statusBarEditorButton"),
             code_editor: text("codeEditor").and_then(CodeEditor::from_key),
             code_editor_launcher: text("codeEditorLauncher").and_then(editor_launcher_id),

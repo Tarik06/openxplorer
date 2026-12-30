@@ -149,6 +149,13 @@ const TAB_TERMINAL_BUTTON: RowText = RowText {
     keywords: "terminal button icon tab open folder shell console terminator windows",
 };
 
+const TERMINAL_PANE_BUTTON: RowText = RowText {
+    title: "Show a terminal pane button in the status bar",
+    description: "A button opens a terminal below the files, which follows the folder shown. Off, the \
+                  status bar looks like Windows 11's.",
+    keywords: "terminal pane panel console shell embedded bottom follow folder status bar windows",
+};
+
 const EDITOR_BUTTON: RowText = RowText {
     title: "Show an Open button in the status bar",
     description: "A button beside the view buttons opens the folder shown in your code editor. Off, the \
@@ -1131,6 +1138,16 @@ fn add_window_extras_rows(page: &SettingsPage, group: &SettingsGroup) {
                 read: |preferences| preferences.tab_terminal_button,
                 write: |on| PreferencesUpdate {
                     tab_terminal_button: Some(on),
+                    ..PreferencesUpdate::default()
+                },
+            },
+        ),
+        (
+            TERMINAL_PANE_BUTTON,
+            PreferenceBinding {
+                read: |preferences| preferences.terminal_pane_button,
+                write: |on| PreferencesUpdate {
+                    terminal_pane_button: Some(on),
                     ..PreferencesUpdate::default()
                 },
             },

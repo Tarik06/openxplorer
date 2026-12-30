@@ -119,6 +119,16 @@
       </object>
     </child>
     <child>
+      <!-- Shows or hides the terminal pane. -->
+      <object class="GtkButton" id="terminal_toggle_button">
+        <property name="visible">false</property>
+        <property name="valign">center</property>
+        <style>
+          <class name="terminal-toggle"/>
+        </style>
+      </object>
+    </child>
+    <child>
       <!-- Opens the folder shown in the chosen code editor. -->
       <object class="GtkButton" id="open_editor_button">
         <property name="visible">false</property>

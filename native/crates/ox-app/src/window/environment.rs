@@ -307,6 +307,7 @@ impl BrowserWindow {
         self.follow_places_button_preference();
         self.follow_settings_button_preference();
         self.follow_open_editor_button();
+        self.follow_terminal_pane();
         self.command_bar().follow_menu_extras(self.menu_extras());
         self.follow_split_view_preference();
         self.render_title();

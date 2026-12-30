@@ -3448,6 +3448,10 @@ msgid "A button beside the view buttons opens the folder shown in your code edit
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
+msgid "A button opens a terminal below the files, which follows the folder shown. Off, the status bar looks like Windows 11's."
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
 msgid "A tab inside a snapshot gets an amber edge and a Previous version badge, and a banner under the command bar gives its date. Off, the snapshot looks like any folder, as in Windows 11. It stays read-only either way."
 msgstr ""
 
@@ -3695,6 +3699,10 @@ msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
 msgid "Show a line under column titles"
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
+msgid "Show a terminal pane button in the status bar"
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
@@ -3960,6 +3968,10 @@ msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
 msgid "terminal button icon tab open folder shell console terminator windows"
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
+msgid "terminal pane panel console shell embedded bottom follow folder status bar windows"
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
@@ -7177,7 +7189,7 @@ msgstr ""
 msgid "Split view"
 msgstr ""
 
-#: crates/ox-app/src/window/command_bar/menus.rs crates/ox-core/src/integration/terminal/emulator.rs
+#: crates/ox-app/src/window/command_bar/menus.rs crates/ox-app/src/window/status_bar.rs crates/ox-app/src/window/terminal_pane.rs crates/ox-core/src/integration/terminal/emulator.rs
 msgid "Terminal"
 msgstr ""
 

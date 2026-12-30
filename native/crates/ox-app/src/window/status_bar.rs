@@ -174,6 +174,9 @@ mod imp {
         /// "<> Open", which opens the folder in the code editor.
         #[template_child]
         pub(super) open_editor_button: TemplateChild<gtk::Button>,
+        /// Shows or hides the terminal pane.
+        #[template_child]
+        pub(super) terminal_toggle_button: TemplateChild<gtk::Button>,
         /// Shows the details view.
         #[template_child]
         pub(super) details_view_button: TemplateChild<gtk::Button>,
@@ -240,6 +243,33 @@ impl StatusBar {
             Icon::Grid,
             large_icons,
         );
+    }
+
+    /// Runs `toggle` on a click of the terminal pane's button.
+    pub(super) fn connect_terminal_toggle(&self, toggle: impl Fn() + 'static) {
+        let button = &*self.imp().terminal_toggle_button;
+        button.set_child(Some(&icons::image(Icon::WindowConsole, BUTTON_GLYPH)));
+        let hint = gettext("Terminal");
+        button.set_tooltip_text(Some(&hint));
+        button.update_property(&[gtk::accessible::Property::Label(&hint)]);
+        button.connect_clicked(move |_| toggle());
+    }
+
+    /// Shows or hides that button, highlighted while the pane is `open`.
+    pub(super) fn show_terminal_toggle(&self, shown: bool, open: bool) {
+        let button = &*self.imp().terminal_toggle_button;
+        button.set_visible(shown);
+        if open {
+            button.add_css_class("active");
+        } else {
+            button.remove_css_class("active");
+        }
+        let pressed = if open {
+            gtk::AccessibleTristate::True
+        } else {
+            gtk::AccessibleTristate::False
+        };
+        button.update_state(&[gtk::accessible::State::Pressed(pressed)]);
     }
 
     /// Runs `open` on a click of "<> Open".

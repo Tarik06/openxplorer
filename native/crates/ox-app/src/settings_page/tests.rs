@@ -568,6 +568,7 @@ fn escape_leaves_the_search_and_shows_every_row_again() {
             "Show more in the status bar",
             "Mark tabs that show a previous version",
             "Show a Terminal button on the current tab",
+            "Show a terminal pane button in the status bar",
             "Show an Open button in the status bar",
             "Code editor",
             "Custom editor launcher",

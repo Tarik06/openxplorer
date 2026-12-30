@@ -134,9 +134,11 @@ impl BrowserWindow {
     }
 
     /// True while keyboard focus is in a text field: the search box, the
-    /// address, or a name being renamed in place.
+    /// address, a name being renamed in place, or in the terminal pane.
     pub(in crate::window) fn focus_is_in_text_field(&self) -> bool {
-        GtkWindowExt::focus(self).is_some_and(|focus| focus.dynamic_cast_ref::<gtk::Editable>().is_some())
+        GtkWindowExt::focus(self).is_some_and(|focus| {
+            focus.dynamic_cast_ref::<gtk::Editable>().is_some() || focus.is::<vte4::Terminal>()
+        })
     }
 }
 

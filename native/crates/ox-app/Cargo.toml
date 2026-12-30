@@ -24,6 +24,7 @@ gdk-wayland.workspace = true
 gio.workspace = true
 glib.workspace = true
 ox-core.workspace = true
+vte4.workspace = true
 gstreamer.workspace = true
 gstreamer-pbutils.workspace = true
 kamadak-exif.workspace = true

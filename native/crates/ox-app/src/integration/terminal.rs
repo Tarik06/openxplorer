@@ -11,7 +11,9 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use ox_core::entry::{inspect, Entry, EntryError};
-use ox_core::integration::{open_terminal_in_background, DirectoryChecks, Sandbox, TerminalError};
+use ox_core::integration::{
+    open_terminal_in_background, prepare_directory, DirectoryChecks, Sandbox, TerminalError,
+};
 use ox_core::network::local_path;
 use ox_core::transfer::Cancellation;
 use ox_core::versions::{PreviousVersions, VersionsError};
@@ -78,6 +80,25 @@ fn find_terminal_icon() -> String {
         .find_map(|info| info.icon())
         .and_then(|icon| icon.to_string())
         .map_or_else(|| GENERIC_TERMINAL_ICON.to_owned(), |icon| icon.to_string())
+}
+
+/// The checked local folder of `uri`, for the terminal pane.
+///
+/// # Errors
+///
+/// The [`TerminalError`] of the folder checks, as for [`open_terminal`].
+pub(crate) async fn terminal_directory(
+    uri: String,
+    settings_directory: &Path,
+) -> Result<PathBuf, TerminalError> {
+    let checks = AppChecks {
+        versions: Arc::new(PreviousVersions::new(settings_directory)),
+    };
+    gtk::gio::spawn_blocking(move || {
+        prepare_directory(&uri, &checks, &Cancellation::new()).map(|prepared| prepared.path)
+    })
+    .await
+    .unwrap_or(Err(TerminalError::Cancelled))
 }
 
 /// Opens the terminal in the folder `uri`, or in the folder of the file

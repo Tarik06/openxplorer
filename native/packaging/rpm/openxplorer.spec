@@ -36,6 +36,7 @@ Source1:        openxplorer-%{version}-vendor.tar.gz
 BuildRequires:  cargo >= 1.95
 BuildRequires:  rust >= 1.95
 BuildRequires:  pkgconfig(gtk4) >= 4.14
+BuildRequires:  pkgconfig(vte-2.91-gtk4)
 BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  pkgconfig(libsoup-3.0)
 BuildRequires:  pkgconfig(gstreamer-pbutils-1.0)
