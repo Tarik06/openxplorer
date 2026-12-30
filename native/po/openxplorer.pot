@@ -14768,48 +14768,20 @@ msgstr ""
 msgid "the font is too large"
 msgstr ""
 
-#: packaging/data/io.winspace.Development.Native.desktop packaging/data/io.winspace.Development.Native.metainfo.xml
-msgid "OpenXplorer Native Preview"
-msgstr ""
-
-#: packaging/data/io.winspace.Development.Native.desktop packaging/data/io.winspace.Development.Native.metainfo.xml
-msgid "Preview of the native OpenXplorer file manager"
-msgstr ""
-
-#: packaging/data/io.winspace.Development.Native.metainfo.xml
-msgid "A preview of the next OpenXplorer, drawn with native GTK 4 widgets instead of a web page. It browses local folders, SMB shares and connected phones in the familiar tabbed window styled after Windows 11 File Explorer."
-msgstr ""
-
-#: packaging/data/io.winspace.Development.Native.metainfo.xml
-msgid "First packaged native preview of the GTK 4 interface, for trying it beside the current OpenXplorer."
-msgstr ""
-
-#: packaging/data/io.winspace.Development.Native.metainfo.xml
-msgid "Preview build of OpenXplorer 2.0.0 under its own application ID."
-msgstr ""
-
-#: packaging/data/io.winspace.Development.Native.metainfo.xml
-msgid "Preview build of OpenXplorer 2.0.1 under its own application ID."
-msgstr ""
-
-#: packaging/data/io.winspace.Development.Native.metainfo.xml
-msgid "Preview build of OpenXplorer 2.0.2 under its own application ID."
-msgstr ""
-
-#: packaging/data/io.winspace.Development.Native.metainfo.xml
-msgid "The preview is incomplete and runs beside the current OpenXplorer without replacing it. It never changes file associations, browser preferences or network mounts."
-msgstr ""
-
-#: packaging/data/io.winspace.Development.desktop packaging/data/io.winspace.Development.metainfo.xml
-msgid "Explorer-style local and SMB file manager"
-msgstr ""
-
 #: packaging/data/io.winspace.Development.Native.desktop packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.desktop packaging/data/io.winspace.Development.metainfo.xml
 msgid "File Explorer"
 msgstr ""
 
 #: packaging/data/io.winspace.Development.Native.desktop packaging/data/io.winspace.Development.desktop
 msgid "File Explorer;file explorer;File Manager;files;folders;SMB;NAS;network;archives;"
+msgstr ""
+
+#: packaging/data/io.winspace.Development.Native.desktop packaging/data/io.winspace.Development.Native.metainfo.xml
+msgid "OpenXplorer Native Preview"
+msgstr ""
+
+#: packaging/data/io.winspace.Development.Native.desktop packaging/data/io.winspace.Development.Native.metainfo.xml
+msgid "Preview of the native OpenXplorer file manager"
 msgstr ""
 
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
@@ -14828,6 +14800,10 @@ msgstr ""
 msgid "A notice at the top right of the window says when a new release is out, the command bar's Update and the status bar's Update available stay until it is installed, and the Settings gear is back in the command bar. Deleting a folder permanently under Open as administrator works again for folders 2.0.12 and 2.0.13 refused, through a small helper that holds each folder open while it empties it. Dragging a tab out into a new window no longer crashes on Wayland, and the keyboard returns to the file list after navigating or editing the address."
 msgstr ""
 
+#: packaging/data/io.winspace.Development.Native.metainfo.xml
+msgid "A preview of the next OpenXplorer, drawn with native GTK 4 widgets instead of a web page. It browses local folders, SMB shares and connected phones in the familiar tabbed window styled after Windows 11 File Explorer."
+msgstr ""
+
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
 msgid "A previous version of a folder, opened read-only from its snapshots"
 msgstr ""
@@ -14836,20 +14812,8 @@ msgstr ""
 msgid "A search of an indexed folder, such as Downloads, shows each match once. A file whose name holds brackets, commas or apostrophes, such as a second download named \"(1)\", was listed twice."
 msgstr ""
 
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "Add explicit Replace or Skip conflict handling and fix transfers to connected phones that do not support Unix permission changes."
-msgstr ""
-
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "Add opt-in in-app updates and fix folder permission preservation, backup protection, keyboard activation, tab navigation, cached search and device ZIP extraction."
-msgstr ""
-
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
 msgid "Adds Windows Explorer's Group by, separate from the sort, and Folder Options' Apply to all folders and Reset folders. Copies ask about one unreadable file instead of failing the folder and about names Windows cannot use, TAR archives get the ZIP safety limits, read-only and disconnected drives say so, and the Open and Save dialogs no longer freeze or get stuck."
-msgstr ""
-
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "Adds a Compact view, split panes, a folder tree, thumbnail previews, per-folder view properties, grouping, session restore, independent transfer jobs with undo and batch rename, SFTP, FTP, WebDAV and NFS locations, content search and saved searches, and optional Open and Save dialogs for other applications, KDE's own apps included."
 msgstr ""
 
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
@@ -14866,10 +14830,6 @@ msgstr ""
 
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
 msgid "Brave's downloads, its Save page as and Save as PDF, and its upload dialogs can open OpenXplorer's own Open and Save dialogs, also when the desktop portal reads its settings from a different folder, and the Brave sync can make Brave ask where to save each download. A Save dialog names the file for the type chosen in it. By default, an unselected item's check box shows on hover only while Ctrl is held, as in Windows Explorer, and an experimental, off-by-default option indexes frequently opened folders for instant search. Compressed archives, launcher previews during a drag and search results now have memory limits, and the share mount helper only rolls back what its own setup changed. Large cached folders, fast file operations and custom folder icons take less time."
-msgstr ""
-
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "Browse local folders, SMB shares and connected phones in a tabbed window styled after Windows 11 File Explorer, with light and dark appearances, a resizable sidebar, indexed filename search and ZIP browsing."
 msgstr ""
 
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
@@ -14896,10 +14856,6 @@ msgstr ""
 msgid "Deleting a search result now takes it out of the results at once, and searches find files in SMB subfolders that are not indexed. Local files whose names are too long for GLib now go to the Recycle Bin, scrolled lists no longer show a dark glow at their edges, and a crash that could follow clicking or selecting in Large icons before the icons were laid out is fixed. The Windows 10 · Classic right-click menu now looks like Windows 10's. Three new options in Settings set the icon grid spacing, keep custom folder icons in a folder's .directory file as KDE Dolphin does, and choose what a double-click on empty space does; Pure Windows mode keeps Windows 11's spacing and leaves the other two off."
 msgstr ""
 
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "Display the native app layout immediately during startup instead of a centered message and spinner, while preserving startup recovery."
-msgstr ""
-
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
 msgid "Double-clicking a program or AppImage you may execute asks whether to run it instead of offering Open with. Send to can send files to a phone paired with KDE Connect or GSConnect. Menus open at once by default and match Windows 11's compact and Compress to menus, and the address bar, search box, status bar and command pictures look more as in Windows 11."
 msgstr ""
@@ -14908,12 +14864,8 @@ msgstr ""
 msgid "File Manager"
 msgstr ""
 
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "First stable release. Middle-click folders to open tabs in the background, tear tabs out onto the desktop and merge them back across windows, extract ZIP archives and open terminals in the current folder. Existing defaults remain unchanged until requested."
-msgstr ""
-
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "Fix dragging filenames containing parentheses and simplify the Software updates dialog."
+#: packaging/data/io.winspace.Development.Native.metainfo.xml
+msgid "First packaged native preview of the GTK 4 interface, for trying it beside the current OpenXplorer."
 msgstr ""
 
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
@@ -14940,16 +14892,8 @@ msgstr ""
 msgid "In the Debian package, administrators at the computer install updates without typing a password, through a small helper that only installs a verified, newer official release; Settings › About can turn this off. The Preview pane shows the selected file's contents: text, pictures, PDF pages drawn in a sandbox, and audio and video. Search looks and works like Windows 11's, with Search options and Close search in the command bar, Kind, Date modified and Size options, and the searched words highlighted; Settings › Search can bring back the filter bar. A paste keeps going past an unreadable or missing item and asks about it in the progress window, Compact view and group headings match Windows 11, known extensions are hidden as Windows hides them, and Recent files open as the real file. More of Windows 11's File Explorer keyboard shortcuts work, a tab's menu opens from the keyboard, the Open and Save dialog keeps its size and stays attached to the app that opened it, and a Details column dragged past its start stops at its narrowest width."
 msgstr ""
 
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "Installation does not change file associations, browser preferences or network mounts. Making OpenXplorer the default file manager, handling Show in folder requests and the other desktop integrations stay off until you turn them on in Settings."
-msgstr ""
-
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
 msgid "JSON the app reads, such as the update server's answer, can no longer crash it by nesting too deeply. serde_json, the library that reads it, is updated to 1.0.157 for three security advisories (RUSTSEC-2026-0649, -0650 and -0659)."
-msgstr ""
-
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "Keep in-app updates working after the repository moves to the openxplorer GitHub organization."
 msgstr ""
 
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
@@ -14970,10 +14914,6 @@ msgstr ""
 
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
 msgid "OpenXplorer contributors"
-msgstr ""
-
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "OpenXplorer is now a native GTK 4 application with the same Windows 11 look. It adds Fluent icons, a categorised Settings page, undo, dropping files onto programs, tearing tabs out into new windows, and Flatpak and distribution packages. Pinned folders are indexed for search by default."
 msgstr ""
 
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
@@ -15000,8 +14940,16 @@ msgstr ""
 msgid "Pictures, PDFs and other files in network folders show thumbnails by default, as in Windows. While a command bar menu is open, one click on another menu button opens that menu, and Shift+F10 or the Menu key opens the menu at the item the keyboard is on. No in the Rename question ends the rename and keeps the old name, Ctrl+A while renaming selects only the name, and Duplicate tab puts the copy next to the original with the same folder, view and history."
 msgstr ""
 
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "Place the update action beside the bottom-right view controls and remove the stable-release status indicator."
+#: packaging/data/io.winspace.Development.Native.metainfo.xml
+msgid "Preview build of OpenXplorer 2.0.0 under its own application ID."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.Native.metainfo.xml
+msgid "Preview build of OpenXplorer 2.0.1 under its own application ID."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.Native.metainfo.xml
+msgid "Preview build of OpenXplorer 2.0.2 under its own application ID."
 msgstr ""
 
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
@@ -15032,10 +14980,6 @@ msgstr ""
 msgid "Settings › Appearance › File icons chooses the icon of folders, ZIP archives, each file type and files whose names end a certain way, such as .iso: one of the app's own pictures, including a document with a zipper so a ZIP archive no longer looks like a folder, or a picture of your own. Folder views and the details pane change at once, and screen readers name the chosen icon."
 msgstr ""
 
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "Show connected Android, camera/PTP and iPhone devices in the sidebar and This PC, with native GIO browsing and hot-plug refresh."
-msgstr ""
-
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
 msgid "Space shows a quick preview of the file with keyboard focus, Ctrl+Shift+P opens a command palette, and any command's keyboard shortcut can be changed in Settings, which now has nine pages, a new Menus & shortcuts among them. RAR archives and ISO disc images open like folders, and items can be added, renamed and removed inside ZIP, TAR and 7z archives. Several items can be renamed at once with a template, find and replace and a change of case, with a live preview. Files and folders can carry colour tags, a folder in a Git repository shows each item's Git status and the branch, Analyze disk usage… lists what takes the most space beside a treemap, Organize folder… sorts a folder's files by rules after a preview, with one Undo, and a window's tabs can be saved as a named session to open again later."
 msgstr ""
@@ -15060,6 +15004,10 @@ msgstr ""
 msgid "The navigation pane expands drives, shares and folders as a tree, This PC offers every view, sort and grouping, and Home has Filter. The address bar, menus and Gallery look and behave more as in Windows 11, and commands can draw Windows' own pictures from a copy of File Explorer's icons folder. Windows are titled with a hyphen, as in Windows, the first window no longer waits for the volume monitor after login, and submenus work on Hyprland."
 msgstr ""
 
+#: packaging/data/io.winspace.Development.Native.metainfo.xml
+msgid "The preview is incomplete and runs beside the current OpenXplorer without replacing it. It never changes file associations, browser preferences or network mounts."
+msgstr ""
+
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
 msgid "Two folders side by side in split panes"
 msgstr ""
@@ -15080,10 +15028,6 @@ msgstr ""
 msgid "ZIP"
 msgstr ""
 
-#: packaging/data/io.winspace.Development.metainfo.xml
-msgid "ZIPs can open like folders, and Extract all, the Open and Save dialogs and Shift with Delete work as in Windows. Adds Windows 11's Compact view, collapsible This PC and Network sections and an option to hide the navigation pane's expand arrows."
-msgstr ""
-
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
 msgid "files"
 msgstr ""
@@ -15094,4 +15038,60 @@ msgstr ""
 
 #: packaging/data/io.winspace.Development.Native.metainfo.xml packaging/data/io.winspace.Development.metainfo.xml
 msgid "network"
+msgstr ""
+
+#: packaging/data/io.winspace.Development.desktop packaging/data/io.winspace.Development.metainfo.xml
+msgid "Explorer-style local and SMB file manager"
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "Add explicit Replace or Skip conflict handling and fix transfers to connected phones that do not support Unix permission changes."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "Add opt-in in-app updates and fix folder permission preservation, backup protection, keyboard activation, tab navigation, cached search and device ZIP extraction."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "Adds a Compact view, split panes, a folder tree, thumbnail previews, per-folder view properties, grouping, session restore, independent transfer jobs with undo and batch rename, SFTP, FTP, WebDAV and NFS locations, content search and saved searches, and optional Open and Save dialogs for other applications, KDE's own apps included."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "Browse local folders, SMB shares and connected phones in a tabbed window styled after Windows 11 File Explorer, with light and dark appearances, a resizable sidebar, indexed filename search and ZIP browsing."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "Display the native app layout immediately during startup instead of a centered message and spinner, while preserving startup recovery."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "First stable release. Middle-click folders to open tabs in the background, tear tabs out onto the desktop and merge them back across windows, extract ZIP archives and open terminals in the current folder. Existing defaults remain unchanged until requested."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "Fix dragging filenames containing parentheses and simplify the Software updates dialog."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "Installation does not change file associations, browser preferences or network mounts. Making OpenXplorer the default file manager, handling Show in folder requests and the other desktop integrations stay off until you turn them on in Settings."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "Keep in-app updates working after the repository moves to the openxplorer GitHub organization."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "OpenXplorer is now a native GTK 4 application with the same Windows 11 look. It adds Fluent icons, a categorised Settings page, undo, dropping files onto programs, tearing tabs out into new windows, and Flatpak and distribution packages. Pinned folders are indexed for search by default."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "Place the update action beside the bottom-right view controls and remove the stable-release status indicator."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "Show connected Android, camera/PTP and iPhone devices in the sidebar and This PC, with native GIO browsing and hot-plug refresh."
+msgstr ""
+
+#: packaging/data/io.winspace.Development.metainfo.xml
+msgid "ZIPs can open like folders, and Extract all, the Open and Save dialogs and Shift with Delete work as in Windows. Adds Windows 11's Compact view, collapsible This PC and Network sections and an option to hide the navigation pane's expand arrows."
 msgstr ""
