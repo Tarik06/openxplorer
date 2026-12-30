@@ -12,7 +12,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use super::choices::{
-    ColumnHeaderStyle, ContextMenu, EmptySpaceDoubleClick, IconSpacing, StripPosition, Theme, View,
+    ColumnHeaderStyle, CodeEditor, ContextMenu, EmptySpaceDoubleClick, IconSpacing, StripPosition, Theme, View,
     ZipOpening,
 };
 use super::file_icons::{canonical_file_icons, read_file_icons, FileIcons};
@@ -692,6 +692,12 @@ pub struct Preferences {
     /// The tab in front carries an Open in Terminal button. On by default; stored only when off.
     #[serde(skip_serializing_if = "is_true")]
     pub tab_terminal_button: bool,
+    /// The status bar carries a button that opens the folder in a code editor. On by default.
+    #[serde(skip_serializing_if = "is_true")]
+    pub status_bar_editor_button: bool,
+    /// The editor that button starts, stored only when not VS Code.
+    #[serde(skip_serializing_if = "CodeEditor::is_code")]
+    pub code_editor: CodeEditor,
     /// Items the user cannot change carry a lock (LOOK-017). On by
     /// default; stored only when off, which leaves them unmarked, as in
     /// Windows 11.
@@ -1239,6 +1245,8 @@ impl Default for Preferences {
             show_settings_button: true,
             status_bar_notes: true,
             tab_terminal_button: true,
+            status_bar_editor_button: true,
+            code_editor: CodeEditor::Code,
             lock_emblems: true,
             sort_folder_shortcuts_with_folders: false,
             empty_space_double_click: EmptySpaceDoubleClick::Nothing,
@@ -1752,6 +1760,11 @@ impl Preferences {
         replace_if_some(&mut self.show_settings_button, update.show_settings_button);
         replace_if_some(&mut self.status_bar_notes, update.status_bar_notes);
         replace_if_some(&mut self.tab_terminal_button, update.tab_terminal_button);
+        replace_if_some(
+            &mut self.status_bar_editor_button,
+            update.status_bar_editor_button,
+        );
+        replace_if_some(&mut self.code_editor, update.code_editor);
         replace_if_some(&mut self.lock_emblems, update.lock_emblems);
         replace_if_some(
             &mut self.sort_folder_shortcuts_with_folders,
@@ -2080,6 +2093,10 @@ pub struct PreferencesUpdate {
     pub status_bar_notes: Option<bool>,
     /// Show or hide the tab's Open in Terminal button.
     pub tab_terminal_button: Option<bool>,
+    /// Show or hide the status bar's editor button.
+    pub status_bar_editor_button: Option<bool>,
+    /// Choose that button's editor.
+    pub code_editor: Option<CodeEditor>,
     /// Mark items the user cannot change with a lock, or not.
     pub lock_emblems: Option<bool>,
     /// See [`Preferences::sort_folder_shortcuts_with_folders`].
@@ -2383,6 +2400,8 @@ impl PreferencesUpdate {
             show_settings_button: flag("showSettingsButton"),
             status_bar_notes: flag("statusBarNotes"),
             tab_terminal_button: flag("tabTerminalButton"),
+            status_bar_editor_button: flag("statusBarEditorButton"),
+            code_editor: text("codeEditor").and_then(CodeEditor::from_key),
             lock_emblems: flag("lockEmblems"),
             sort_folder_shortcuts_with_folders: flag("sortFolderShortcutsWithFolders"),
             empty_space_double_click: text("emptySpaceDoubleClick").and_then(EmptySpaceDoubleClick::from_key),

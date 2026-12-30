@@ -14,7 +14,7 @@ use gtk::glib;
 use gtk::prelude::*;
 use gtk::subclass::prelude::*;
 use ox_core::integration::TerminalError;
-use ox_core::location::{is_smb_server, parent_location};
+use ox_core::location::{is_archive_location, is_smb_server, parent_location};
 use ox_core::settings::PreferencesUpdate;
 use ox_core::update::{Activity, ReleaseVersion};
 
@@ -99,6 +99,11 @@ impl BrowserWindow {
             plain_action(WindowAction::CheckUpdates, BrowserWindow::check_for_updates),
         ]);
         self.follow_selection_for_integration();
+        self.status_bar().connect_open_editor(glib::clone!(
+            #[weak(rename_to = window)]
+            self,
+            move || window.open_folder_in_editor()
+        ));
         self.follow_updates();
         self.follow_star_prompt();
         self.follow_default_prompt();
@@ -456,6 +461,51 @@ impl BrowserWindow {
                 }
             }
         ));
+    }
+
+    /// The status bar's Open: the folder shown in the chosen code editor,
+    /// through Open with's checks.
+    fn open_folder_in_editor(&self) {
+        let Some(uri) = self.current_uri() else {
+            return;
+        };
+        let chosen = self.context().settings_data().preferences.code_editor;
+        let launcher = self.application_launcher();
+        let integration = self.context().desktop_integration().clone();
+        glib::spawn_future_local(glib::clone!(
+            #[weak(rename_to = window)]
+            self,
+            async move {
+                let editors = integration.editor_shortcuts().await;
+                let installed = editors
+                    .into_iter()
+                    .find(|editor| chosen.desktop_ids().contains(&editor.id.as_str()));
+                let Some(editor) = installed else {
+                    window.show_message(&ox_core::i18n::format_message(
+                        "{name} is not installed",
+                        &[("name", chosen.name())],
+                    ));
+                    return;
+                };
+                let prepared = integration::prepare_launch(uri, editor.id.clone()).await;
+                let launched = prepared
+                    .and_then(|prepared| launcher(&editor.id, &prepared, integration::DefaultChoice::Keep));
+                if let Err(error) = launched {
+                    window.show_message(&error.to_string());
+                }
+            }
+        ));
+    }
+
+    /// Shows the status bar's Open in folders, while Settings leaves it on.
+    pub(super) fn follow_open_editor_button(&self) {
+        let preferences = self.context().settings_data().preferences;
+        let is_folder = self
+            .current_uri()
+            .is_some_and(|uri| Page::from_uri(&uri).is_none() && !is_archive_location(&uri));
+        let shown = preferences.status_bar_editor_button && is_folder;
+        self.status_bar()
+            .show_open_editor(shown.then(|| preferences.code_editor.name()));
     }
 
     /// Open with <app>: the item in the application whose desktop ID is

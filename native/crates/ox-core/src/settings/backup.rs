@@ -459,6 +459,7 @@ mod tests {
             "middleClickDuplicatesTab": true, "doubleClickDuplicatesTab": false, "namedTabSessions": false, "markPreviousVersions": false,
             "showPlacesButton": false, "showSettingsButton": false, "statusBarNotes": false,
             "tabTerminalButton": false,
+            "statusBarEditorButton": false, "codeEditor": "codium",
             "lockEmblems": false, "sortFolderShortcutsWithFolders": true, "emptySpaceDoubleClick": "go-up",
             "showGitStatus": false,
             "lockEmblems": false, "colourTags": true,

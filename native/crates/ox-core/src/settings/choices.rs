@@ -315,6 +315,64 @@ impl IconSpacing {
     }
 }
 
+/// The code editor the status bar's Open button starts (`preferences.codeEditor`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum CodeEditor {
+    /// Visual Studio Code (default).
+    #[default]
+    Code,
+    /// Visual Studio Code Insiders.
+    CodeInsiders,
+    /// `VSCodium`.
+    Codium,
+}
+
+impl CodeEditor {
+    /// The value stored in `settings.json`.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            CodeEditor::Code => "code",
+            CodeEditor::CodeInsiders => "code-insiders",
+            CodeEditor::Codium => "codium",
+        }
+    }
+
+    /// The editor stored as `key`, or `None` for anything else.
+    pub fn from_key(key: &str) -> Option<Self> {
+        [Self::Code, Self::CodeInsiders, Self::Codium]
+            .into_iter()
+            .find(|editor| editor.as_str() == key)
+    }
+
+    /// The editor's product name.
+    pub const fn name(self) -> &'static str {
+        match self {
+            CodeEditor::Code => "Visual Studio Code",
+            CodeEditor::CodeInsiders => "Visual Studio Code Insiders",
+            CodeEditor::Codium => "VSCodium",
+        }
+    }
+
+    /// The desktop IDs of the editor's distribution and Flatpak packages.
+    pub const fn desktop_ids(self) -> &'static [&'static str] {
+        match self {
+            CodeEditor::Code => &["code.desktop", "com.visualstudio.code.desktop"],
+            CodeEditor::CodeInsiders => &["code-insiders.desktop"],
+            CodeEditor::Codium => &["codium.desktop", "com.vscodium.codium.desktop"],
+        }
+    }
+
+    /// True for the default, which is not stored.
+    #[expect(
+        clippy::trivially_copy_pass_by_ref,
+        reason = "serde passes the field by reference"
+    )]
+    pub(super) fn is_code(&self) -> bool {
+        *self == CodeEditor::Code
+    }
+}
+
 /// What a double-click on the empty space of the file view does
 /// (`preferences.emptySpaceDoubleClick`), as KDE Dolphin offers it.
 /// Windows 11 File Explorer does nothing there.

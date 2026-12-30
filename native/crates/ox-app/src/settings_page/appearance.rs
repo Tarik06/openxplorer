@@ -17,7 +17,7 @@
 
 use gtk::prelude::*;
 use gtk::{gio, glib};
-use ox_core::settings::{ColumnHeaderStyle, IconSpacing, PreferencesUpdate, Theme};
+use ox_core::settings::{CodeEditor, ColumnHeaderStyle, IconSpacing, PreferencesUpdate, Theme};
 
 use super::bindings::{position_u32, Choice, PreferenceBinding};
 use super::choice_list::ChoiceButton;
@@ -146,6 +146,35 @@ const TAB_TERMINAL_BUTTON: RowText = RowText {
                   tab looks like Windows 11's.",
     keywords: "terminal button icon tab open folder shell console terminator windows",
 };
+
+const EDITOR_BUTTON: RowText = RowText {
+    title: "Show an Open button in the status bar",
+    description: "A button beside the view buttons opens the folder shown in your code editor. Off, the \
+                  status bar looks like Windows 11's.",
+    keywords: "open button status bar code editor vs code vscode folder windows",
+};
+
+const CODE_EDITOR: RowText = RowText {
+    title: "Code editor",
+    description: "The editor the status bar's Open button starts.",
+    keywords: "code editor vs code vscode insiders vscodium open button status bar",
+};
+
+/// The editors of the Open button, the default first.
+const CODE_EDITORS: [Choice<CodeEditor>; 3] = [
+    Choice {
+        value: CodeEditor::Code,
+        label: crate::i18n::message_id("Visual Studio Code"),
+    },
+    Choice {
+        value: CodeEditor::CodeInsiders,
+        label: crate::i18n::message_id("Visual Studio Code Insiders"),
+    },
+    Choice {
+        value: CodeEditor::Codium,
+        label: crate::i18n::message_id("VSCodium"),
+    },
+];
 
 const RECENT_FILES_IN_NAVIGATION_PANE: RowText = RowText {
     title: "Show Recent files in the navigation pane",
@@ -1097,12 +1126,40 @@ fn add_window_extras_rows(page: &SettingsPage, group: &SettingsGroup) {
                 },
             },
         ),
+        (
+            EDITOR_BUTTON,
+            PreferenceBinding {
+                read: |preferences| preferences.status_bar_editor_button,
+                write: |on| PreferencesUpdate {
+                    status_bar_editor_button: Some(on),
+                    ..PreferencesUpdate::default()
+                },
+            },
+        ),
     ];
     for (text, binding) in rows {
         let row = SettingRow::new(text);
         row.add_control(&page.preference_switch(binding), ControlName::RowTitle);
         group.add_row(&row);
     }
+    group.add_row(&code_editor_row(page));
+}
+
+/// "Code editor": the editor of the status bar's Open button.
+fn code_editor_row(page: &SettingsPage) -> SettingRow {
+    let row = SettingRow::new(CODE_EDITOR);
+    let binding = PreferenceBinding {
+        read: |preferences| preferences.code_editor,
+        write: |editor| PreferencesUpdate {
+            code_editor: Some(editor),
+            ..PreferencesUpdate::default()
+        },
+    };
+    row.add_control(
+        &page.preference_choice(&CODE_EDITORS, binding),
+        ControlName::RowTitle,
+    );
+    row
 }
 
 /// "Animate menus when they open", off by default, as Windows 11's menus

@@ -3166,7 +3166,7 @@ msgstr ""
 msgid "Folder versions:"
 msgstr ""
 
-#: crates/ox-app/src/properties/versions_panel.rs crates/ox-app/src/window/context_menu/entries.rs crates/ox-app/src/window/home_page.rs crates/ox-app/src/window/open_several.rs crates/ox-app/src/window/place_menus.rs crates/ox-app/src/window/quick_preview.rs crates/ox-app/src/window/run_on_open.rs crates/ox-app/src/window/saved_search.rs crates/ox-app/src/window/sidebar/menu.rs crates/ox-app/src/window/tab_sessions.rs crates/ox-core/src/integration/file_chooser_request.rs
+#: crates/ox-app/src/properties/versions_panel.rs crates/ox-app/src/window/context_menu/entries.rs crates/ox-app/src/window/home_page.rs crates/ox-app/src/window/open_several.rs crates/ox-app/src/window/place_menus.rs crates/ox-app/src/window/quick_preview.rs crates/ox-app/src/window/run_on_open.rs crates/ox-app/src/window/saved_search.rs crates/ox-app/src/window/sidebar/menu.rs crates/ox-app/src/window/status_bar.rs crates/ox-app/src/window/tab_sessions.rs crates/ox-core/src/integration/file_chooser_request.rs
 msgid "Open"
 msgstr ""
 
@@ -3444,6 +3444,10 @@ msgid "update version release upgrade software updates install restart flatpak"
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
+msgid "A button beside the view buttons opens the folder shown in your code editor. Off, the status bar looks like Windows 11's."
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
 msgid "A tab inside a snapshot gets an amber edge and a Previous version badge, and a banner under the command bar gives its date. Off, the snapshot looks like any folder, as in Windows 11. It stays read-only either way."
 msgstr ""
 
@@ -3489,6 +3493,10 @@ msgstr ""
 
 #: crates/ox-app/resources/ui/address-bar.ui crates/ox-app/src/settings_page/appearance.rs crates/ox-app/src/settings_page/indexed_folders/suggestions.rs
 msgid "Clear"
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
+msgid "Code editor"
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
@@ -3682,6 +3690,10 @@ msgid "Show a line under column titles"
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
+msgid "Show an Open button in the status bar"
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
 msgid "Show letters on mapped network folders"
 msgstr ""
 
@@ -3750,6 +3762,10 @@ msgid "The chosen files have none of these icons, so OpenXplorer's own are shown
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
+msgid "The editor the status bar's Open button starts."
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
 msgid "The folder of Windows 11 File Explorer's own command pictures (the Assets\\images folder beside File Explorer in Windows, or a copy of it), which then draw the command bar, the View menu, menu rows, pane buttons and the address bar, in their own colors, light, dark or high contrast as the app is. Only where the folder is is saved; nothing is copied. Commands it has no picture for keep their icon."
 msgstr ""
 
@@ -3775,6 +3791,18 @@ msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
 msgid "Use the desktop font"
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
+msgid "VSCodium"
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
+msgid "Visual Studio Code"
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
+msgid "Visual Studio Code Insiders"
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
@@ -3812,6 +3840,10 @@ msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
 msgid "appearance dark light system colour color mode"
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
+msgid "code editor vs code vscode insiders vscodium open button status bar"
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
@@ -3868,6 +3900,10 @@ msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
 msgid "navigation pane sidebar recent files locations recycle bin trash drive space capacity usage bar extra more rows saved searches pin quick access drop windows"
+msgstr ""
+
+#: crates/ox-app/src/settings_page/appearance.rs
+msgid "open button status bar code editor vs code vscode folder windows"
 msgstr ""
 
 #: crates/ox-app/src/settings_page/appearance.rs
@@ -9065,6 +9101,11 @@ msgstr ""
 msgid "Open terminals"
 msgstr ""
 
+#. Keep each {name} as it is: the app puts a value there.
+#: crates/ox-app/src/window/integration_actions.rs
+msgid "{name} is not installed"
+msgstr ""
+
 #: crates/ox-app/src/window/landing.rs
 msgid "Click to connect"
 msgstr ""
@@ -10412,6 +10453,11 @@ msgstr ""
 
 #: crates/ox-app/src/window/status_bar.rs
 msgid "Loading…"
+msgstr ""
+
+#. Keep each {name} as it is: the app puts a value there.
+#: crates/ox-app/src/window/status_bar.rs
+msgid "Open this folder in {name}"
 msgstr ""
 
 #: crates/ox-app/resources/ui/status-bar.ui crates/ox-app/src/window/status_bar.rs

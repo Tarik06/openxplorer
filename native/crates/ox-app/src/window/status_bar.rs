@@ -171,6 +171,9 @@ mod imp {
         pub(super) git_branch_label: TemplateChild<gtk::Label>,
         /// The name a click on the branch button copies.
         pub(super) git_branch_name: std::cell::RefCell<Option<String>>,
+        /// "<> Open", which opens the folder in the code editor.
+        #[template_child]
+        pub(super) open_editor_button: TemplateChild<gtk::Button>,
         /// Shows the details view.
         #[template_child]
         pub(super) details_view_button: TemplateChild<gtk::Button>,
@@ -237,6 +240,24 @@ impl StatusBar {
             Icon::Grid,
             large_icons,
         );
+    }
+
+    /// Runs `open` on a click of "<> Open".
+    pub(super) fn connect_open_editor(&self, open: impl Fn() + 'static) {
+        let button = &*self.imp().open_editor_button;
+        button.set_label(&format!("<> {}", gettext("Open")));
+        button.connect_clicked(move |_| open());
+    }
+
+    /// Shows "<> Open" for the editor named `editor`, or hides it for `None`.
+    pub(super) fn show_open_editor(&self, editor: Option<&str>) {
+        let button = &*self.imp().open_editor_button;
+        button.set_visible(editor.is_some());
+        if let Some(name) = editor {
+            let hint = ox_core::i18n::format_message("Open this folder in {name}", &[("name", name)]);
+            button.set_tooltip_text(Some(&hint));
+            button.update_property(&[gtk::accessible::Property::Label(&hint)]);
+        }
     }
 
     /// The branch button copies the branch's name it shows.
